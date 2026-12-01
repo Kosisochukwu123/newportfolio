@@ -1,11 +1,9 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import { getLenis } from "../../utils/smoothScroll";
+import SocialIcon from "../Contact/SocialIcon"; // fix the path to where you put SocialIcon.jsx
 import BugReportModal from "./BugReportModal";
 import "./Footer.css";
-
-const API = import.meta.env.VITE_API_URL || "/api";
-const NEWSLETTER_ENDPOINT = `${API}/newsletter`;
 
 const DEFAULT_COMPANY = {
   name: "GH Studios",
@@ -14,7 +12,7 @@ const DEFAULT_COMPANY = {
   timezone: "Africa/Lagos",
   availableForWork: true,
   socials: [
-    { label: "GitHub", url: "#" },
+    { label: "GitHub", url: "#" }, // put your real links in the admin
     { label: "LinkedIn", url: "#" },
     { label: "Instagram", url: "#" },
   ],
@@ -36,6 +34,8 @@ const DEFAULT_SERVICES = [
   "Videography & Motion",
 ];
 
+const MAX_BRAND_PX = 260; // the watermark never grows past this, however short the name
+
 const formatTime = (timeZone) => {
   try {
     return new Intl.DateTimeFormat("en-GB", {
@@ -49,37 +49,33 @@ const formatTime = (timeZone) => {
   }
 };
 
-const NEWSLETTER_MESSAGES = {
-  invalid: "Please enter a valid email address.",
-  error: "Something went wrong. Please try again.",
-  done: "You’re on the list. Thank you!",
-};
-
 export default function Footer({ company = {} }) {
   const c = {
     ...DEFAULT_COMPANY,
     ...company,
-    socials: company.socials ?? DEFAULT_COMPANY.socials,
+    // use the defaults when the admin has no social links saved yet
+    socials: company.socials?.length ? company.socials : DEFAULT_COMPANY.socials,
   };
 
   const available = c.availableForWork ?? c.available ?? true;
   const timezone = c.timezone || c.timeZone || DEFAULT_COMPANY.timezone;
 
   const socials = (c.socials || [])
-    .map((social) => ({
-      ...social,
-      href: social.url || social.href || "",
-    }))
+    .map((social) => ({ ...social, href: social.url || social.href || "" }))
     .filter((social) => social.href);
 
   const services = c.services?.length > 0 ? c.services : DEFAULT_SERVICES;
 
+  // The huge name at the bottom. Normally the company name; set `brandText` on the
+  // company to show something else (for example "God's Hand Studios").
+  const brandText = c.brandText || c.name;
+
   const footerRef = useRef(null);
+  const brandRef = useRef(null);
+  const brandInnerRef = useRef(null);
   const [inView, setInView] = useState(false);
   const [bugModalOpen, setBugModalOpen] = useState(false);
   const [time, setTime] = useState(() => formatTime(timezone));
-  const [email, setEmail] = useState("");
-  const [status, setStatus] = useState("idle");
 
   useEffect(() => {
     const el = footerRef.current;
@@ -101,46 +97,38 @@ export default function Footer({ company = {} }) {
 
   useEffect(() => {
     const updateTime = () => setTime(formatTime(timezone));
-
     updateTime();
     const id = setInterval(updateTime, 30000);
-
     return () => clearInterval(id);
   }, [timezone]);
 
+  // Make the whole name fit on one line, at any length and any screen width. (Before, a
+  // long name was wider than the screen and got cropped at both ends, so only the middle
+  // of it showed.)
+  useLayoutEffect(() => {
+    const box = brandRef.current;
+    const inner = brandInnerRef.current;
+    if (!box || !inner) return;
+
+    const fit = () => {
+      inner.style.fontSize = "100px";
+      const natural = inner.getBoundingClientRect().width; // the whole name, at 100px
+      const available = box.clientWidth - 32; // minus the side padding
+      if (!natural || available <= 0) return;
+      inner.style.fontSize = `${Math.min((available / natural) * 100, MAX_BRAND_PX).toFixed(1)}px`;
+    };
+
+    fit();
+    const ro = new ResizeObserver(fit);
+    ro.observe(box);
+    document.fonts?.ready.then(fit); // widths change once the font loads
+    return () => ro.disconnect();
+  }, [brandText]);
+
   const scrollToTop = () => {
     const lenis = getLenis();
-
     if (lenis) lenis.scrollTo(0);
     else window.scrollTo({ top: 0, behavior: "smooth" });
-  };
-
-  const subscribe = async (e) => {
-    e.preventDefault();
-
-    const value = email.trim();
-
-    if (!/^\S+@\S+\.\S+$/.test(value)) {
-      setStatus("invalid");
-      return;
-    }
-
-    setStatus("loading");
-
-    try {
-      const res = await fetch(NEWSLETTER_ENDPOINT, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ email: value }),
-      });
-
-      if (!res.ok) throw new Error("Request failed");
-
-      setEmail("");
-      setStatus("done");
-    } catch {
-      setStatus("error");
-    }
   };
 
   // a soft lime glow follows the cursor over the dark card (CSS variables, no re-render)
@@ -150,11 +138,6 @@ export default function Footer({ company = {} }) {
     e.currentTarget.style.setProperty("--fy", `${e.clientY - r.top}px`);
   };
 
-  const rise = (n) => ({
-    className: "ft-rise",
-    style: { "--d": n },
-  });
-
   // the services line is shown twice, so the scrolling loop has no gap
   const marquee = [...services, ...services];
 
@@ -163,20 +146,18 @@ export default function Footer({ company = {} }) {
       <div className="footer-container">
         {/* ---------- dark call-to-action card ---------- */}
         <div className="footer-hero ft-rise" style={{ "--d": 0 }} onMouseMove={onHeroMove}>
-          <div className="footer-hero-grid">
+          <div className={`footer-hero-grid${socials.length ? "" : " is-single"}`}>
             <div className="footer-left">
-              <div {...rise(1)}>
+              <div className="ft-rise" style={{ "--d": 1 }}>
                 <p className="footer-status">
                   <span
                     className={`footer-dot${available ? "" : " is-off"}`}
                     aria-hidden="true"
                   />
                   {available ? "Available for new projects" : "Fully booked right now"}
-
                   <span className="footer-status-sep" aria-hidden="true">
                     ·
                   </span>
-
                   <span className="footer-time">
                     {c.location} {time}
                   </span>
@@ -224,55 +205,20 @@ export default function Footer({ company = {} }) {
               </div>
             </div>
 
-            {/* newsletter, now inside the dark card */}
-            {/* <div className="footer-newsletter ft-rise" style={{ "--d": 4 }}>
-              <h3>Subscribe to updates</h3>
-              <p>Product launches, case studies and development notes.</p>
-
-              <form className="newsletter-form" onSubmit={subscribe} noValidate>
-                <label htmlFor="footer-email" className="ft-sr">
-                  Email address
-                </label>
-
-                <input
-                  id="footer-email"
-                  type="email"
-                  inputMode="email"
-                  autoComplete="email"
-                  placeholder="Email address"
-                  value={email}
-                  onChange={(e) => {
-                    setEmail(e.target.value);
-
-                    if (status !== "idle" && status !== "loading") {
-                      setStatus("idle");
-                    }
-                  }}
-                  aria-invalid={status === "invalid"}
-                  disabled={status === "loading"}
-                />
-
-                <button
-                  type="submit"
-                  aria-label="Subscribe"
-                  disabled={status === "loading"}
-                >
-                  {status === "loading" ? (
-                    <span className="ft-spinner" aria-hidden="true" />
-                  ) : (
-                    "→"
-                  )}
-                </button>
-              </form>
-
-              <p
-                className={`newsletter-msg is-${status}`}
-                role="status"
-                aria-live="polite"
-              >
-                {NEWSLETTER_MESSAGES[status] || ""}
-              </p>
-            </div> */}
+            {/* the social links, with each platform's own logo */}
+            {socials.length > 0 && (
+              <aside className="footer-connect ft-rise" style={{ "--d": 4 }}>
+                <p className="footer-connect-label">Follow along</p>
+                <div className="footer-connect-icons">
+                  {socials.map((social, index) => (
+                    <SocialIcon key={`${social.label}-${index}`} social={social} className="is-lg" />
+                  ))}
+                </div>
+                <p className="footer-connect-note">
+                  Find us online for launches, case studies and new work.
+                </p>
+              </aside>
+            )}
           </div>
 
           {/* slow scrolling line of services */}
@@ -296,7 +242,6 @@ export default function Footer({ company = {} }) {
             aria-label="Footer navigation"
           >
             <h4>Navigation</h4>
-
             {NAV.map((link) => (
               <Link key={link.label} to={link.to} className="footer-link">
                 {link.label}
@@ -306,13 +251,8 @@ export default function Footer({ company = {} }) {
 
           <div className="footer-block ft-rise" style={{ "--d": 4 }}>
             <h4>Services</h4>
-
             {services.map((service, index) => (
-              <Link
-                key={`${service}-${index}`}
-                to="/contact"
-                className="footer-link"
-              >
+              <Link key={`${service}-${index}`} to="/contact" className="footer-link">
                 {service}
               </Link>
             ))}
@@ -339,19 +279,13 @@ export default function Footer({ company = {} }) {
           </p>
 
           <div className="footer-bottom-right">
-            <div className="footer-socials">
-              {socials.map((social, index) => (
-                <a
-                  key={`${social.label}-${index}`}
-                  href={social.href}
-                  target="_blank"
-                  rel="noreferrer"
-                >
-                  {social.label}
-                  <span aria-hidden="true">↗</span>
-                </a>
-              ))}
-            </div>
+            {socials.length > 0 && (
+              <div className="footer-socials">
+                {socials.map((social, index) => (
+                  <SocialIcon key={`${social.label}-${index}`} social={social} className="is-sm" />
+                ))}
+              </div>
+            )}
 
             <button
               type="button"
@@ -368,16 +302,15 @@ export default function Footer({ company = {} }) {
         </div>
       </div>
 
-      <div className="footer-brand" aria-hidden="true">
-        {[...c.name].map((ch, index) => (
-          <span
-            key={index}
-            className="footer-brand-letter"
-            style={{ "--l": index }}
-          >
-            {ch === " " ? "\u00A0" : ch}
-          </span>
-        ))}
+      {/* the huge name: always shows in full, one letter at a time rising in */}
+      <div className="footer-brand" ref={brandRef} aria-hidden="true">
+        <div className="footer-brand-inner" ref={brandInnerRef}>
+          {[...brandText].map((ch, index) => (
+            <span key={index} className="footer-brand-letter" style={{ "--l": index }}>
+              {ch === " " ? "\u00A0" : ch}
+            </span>
+          ))}
+        </div>
       </div>
 
       {bugModalOpen && <BugReportModal onClose={() => setBugModalOpen(false)} />}

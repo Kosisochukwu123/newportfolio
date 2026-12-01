@@ -15,8 +15,8 @@
 .nb {
   --nb-fg: #111111;
   --nb-dim: rgba(17, 17, 17, 0.55);
-  --nb-line: rgba(17, 17, 17, 0.12);
- 
+  /* --nb-line: rgba(17, 17, 17, 0.12); */
+  --nb-line: rgb(231, 227, 227);
   --nb-bg: black;
   --nb-accent: #111111;
   --nb-ease: cubic-bezier(0.76, 0, 0.24, 1);
@@ -763,4 +763,41 @@
   .nb-cta {
     animation: none !important;
   }
+}
+
+
+/* Colour corrections only — preserve existing design */
+
+@media (max-width: 899px) {
+  /* Black mobile menu, white navigation text */
+  .nb .nb-panel {
+    background: #09090a;
+  }
+
+  .nb .nb-panel .nb-link,
+  .nb .nb-panel .nb-link:hover,
+  .nb .nb-panel .nb-link.is-active {
+    color: #ffffff;
+  }
+
+  /* White separators */
+  .nb .nb-panel .nb-links li,
+  .nb .nb-panel .nb-dd-menu li {
+    border-color: rgba(255, 255, 255, 0.15);
+  }
+
+  /* Visible white hamburger and Close label */
+  .nb.is-open .nb-toggle {
+    color: #ffffff;
+  }
+
+  .nb.is-open .nb-toggle-lines i {
+    background: #ffffff;
+  }
+}
+
+/* White navbar text and toggle on dark pages */
+.nb.is-dark-surface .nb-brand,
+.nb.is-dark-surface .nb-toggle {
+  color: #ffffff;
 }

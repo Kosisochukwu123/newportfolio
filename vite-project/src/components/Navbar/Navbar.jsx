@@ -254,12 +254,12 @@ export default function Navbar() {
   const closeMenus = () => {
     setMenuOpen(false);
   };
-
-  const surfaceClass = isHome
-    ? lightSurface
-      ? " is-light-surface"
-      : " is-dark-surface"
-    : "";
+  
+const surfaceClass = isHome
+  ? lightSurface
+    ? " is-light-surface"
+    : " is-dark-surface"
+  : " is-dark-surface";
 
   return (
     <nav
