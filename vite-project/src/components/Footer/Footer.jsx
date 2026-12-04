@@ -54,7 +54,9 @@ export default function Footer({ company = {} }) {
     ...DEFAULT_COMPANY,
     ...company,
     // use the defaults when the admin has no social links saved yet
-    socials: company.socials?.length ? company.socials : DEFAULT_COMPANY.socials,
+    socials: company.socials?.length
+      ? company.socials
+      : DEFAULT_COMPANY.socials,
   };
 
   const available = c.availableForWork ?? c.available ?? true;
@@ -145,8 +147,14 @@ export default function Footer({ company = {} }) {
     <footer ref={footerRef} className={`footer${inView ? " is-in" : ""}`}>
       <div className="footer-container">
         {/* ---------- dark call-to-action card ---------- */}
-        <div className="footer-hero ft-rise" style={{ "--d": 0 }} onMouseMove={onHeroMove}>
-          <div className={`footer-hero-grid${socials.length ? "" : " is-single"}`}>
+        <div
+          className="footer-hero ft-rise"
+          style={{ "--d": 0 }}
+          onMouseMove={onHeroMove}
+        >
+          <div
+            className={`footer-hero-grid${socials.length ? "" : " is-single"}`}
+          >
             <div className="footer-left">
               <div className="ft-rise" style={{ "--d": 1 }}>
                 <p className="footer-status">
@@ -154,7 +162,9 @@ export default function Footer({ company = {} }) {
                     className={`footer-dot${available ? "" : " is-off"}`}
                     aria-hidden="true"
                   />
-                  {available ? "Available for new projects" : "Fully booked right now"}
+                  {available
+                    ? "Available for new projects"
+                    : "Fully booked right now"}
                   <span className="footer-status-sep" aria-hidden="true">
                     ·
                   </span>
@@ -211,7 +221,11 @@ export default function Footer({ company = {} }) {
                 <p className="footer-connect-label">Follow along</p>
                 <div className="footer-connect-icons">
                   {socials.map((social, index) => (
-                    <SocialIcon key={`${social.label}-${index}`} social={social} className="is-lg" />
+                    <SocialIcon
+                      key={`${social.label}-${index}`}
+                      social={social}
+                      className="is-lg"
+                    />
                   ))}
                 </div>
                 <p className="footer-connect-note">
@@ -252,13 +266,16 @@ export default function Footer({ company = {} }) {
           <div className="footer-block ft-rise" style={{ "--d": 4 }}>
             <h4>Services</h4>
             {services.map((service, index) => (
-              <Link key={`${service}-${index}`} to="/contact" className="footer-link">
+              <span key={`${service}-${index}`} className="footer-link">
                 {service}
-              </Link>
+              </span>
             ))}
           </div>
 
-          <div className="footer-block footer-block-contact ft-rise" style={{ "--d": 5 }}>
+          <div
+            className="footer-block footer-block-contact ft-rise"
+            style={{ "--d": 5 }}
+          >
             <h4>Say hello</h4>
 
             {c.email && (
@@ -282,7 +299,11 @@ export default function Footer({ company = {} }) {
             {socials.length > 0 && (
               <div className="footer-socials">
                 {socials.map((social, index) => (
-                  <SocialIcon key={`${social.label}-${index}`} social={social} className="is-sm" />
+                  <SocialIcon
+                    key={`${social.label}-${index}`}
+                    social={social}
+                    className="is-sm"
+                  />
                 ))}
               </div>
             )}
@@ -306,14 +327,20 @@ export default function Footer({ company = {} }) {
       <div className="footer-brand" ref={brandRef} aria-hidden="true">
         <div className="footer-brand-inner" ref={brandInnerRef}>
           {[...brandText].map((ch, index) => (
-            <span key={index} className="footer-brand-letter" style={{ "--l": index }}>
+            <span
+              key={index}
+              className="footer-brand-letter"
+              style={{ "--l": index }}
+            >
               {ch === " " ? "\u00A0" : ch}
             </span>
           ))}
         </div>
       </div>
 
-      {bugModalOpen && <BugReportModal onClose={() => setBugModalOpen(false)} />}
+      {bugModalOpen && (
+        <BugReportModal onClose={() => setBugModalOpen(false)} />
+      )}
     </footer>
   );
 }

@@ -1,33 +1,31 @@
-/* Services.css — replaces Services.css and takes over from Skills.
-   Black section: a pinned headline that reveals word by word, then a dark rounded
-   panel with the service cards rises over it while the headline fades.
-   The cards are dark; the only light areas are the small animated "screens" at the top
-   of each card, and the lime call-to-action card. (Balanced: it used to be a big pale panel
-   with six white cards.) Each scene is built in CSS, see ServiceArt.jsx. */
+
+/* Services.css — GH Studios Services section */
 
 .sv {
   --sv-ease: cubic-bezier(0.22, 1, 0.36, 1);
   --sv-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
   --sv-ink: #111111;
   --sv-lime: var(--accent, #e8ff47);
-  --sv-overlap: 42vh; /* how far the cards rise over the headline */
-  --sv-panel: #0b0b0c; /* the panel the cards sit on: a hair lighter than the black page */
+  --sv-overlap: 42vh;
+  --sv-panel: #0b0b0c;
   --sv-card: #141415;
   --sv-line: rgba(255, 255, 255, 0.09);
   --sv-text: #f4f4f2;
   --sv-muted: #9a978d;
 
   position: relative;
-  z-index: 2; /* sits above the hero, so it can cover it */
+  z-index: 2;
   background: #000;
   color: #eaeaea;
   box-shadow: 0 -30px 80px rgba(0, 0, 0, 0.55);
 }
 
 /* ---------- pinned headline ---------- */
+
 .sv-intro {
-  height: 150vh; /* 50vh of pinned scrolling for the words to come in */
+  height: 150vh;
 }
+
 .sv-stage {
   position: sticky;
   top: 0;
@@ -44,6 +42,7 @@
     transparent 72%
   );
 }
+
 .sv-copy {
   max-width: 920px;
   transform-origin: 50% 0;
@@ -57,9 +56,10 @@
   letter-spacing: 0.2em;
   text-transform: uppercase;
   color: var(--sv-lime);
-  opacity: 0; /* the script reveals it */
+  opacity: 0;
   will-change: transform, opacity;
 }
+
 .sv-title {
   margin: 0 auto;
   max-width: 18ch;
@@ -69,18 +69,22 @@
   letter-spacing: -0.035em;
   color: #fff;
 }
+
 .sv-word {
   display: inline-block;
   margin-right: 0.24em;
-  opacity: 0.08; /* the script reveals it */
+  opacity: 0.08;
   will-change: transform, opacity, filter;
 }
+
 .sv-word:last-child {
   margin-right: 0;
 }
+
 .sv-word.is-accent {
   color: var(--sv-lime);
 }
+
 .sv-desc {
   margin: clamp(16px, 2.4vw, 28px) auto 0;
   max-width: 46ch;
@@ -91,27 +95,27 @@
   will-change: transform, opacity;
 }
 
-/* ---------- cards: a light panel that rises over the headline ---------- */
+/* ---------- service cards panel ---------- */
+
 .sv-body {
   position: relative;
-  z-index: 3; /* above the pinned headline */
+  z-index: 3;
   margin-top: calc(var(--sv-overlap) * -1);
   padding-bottom: clamp(16px, 3vw, 40px);
 }
+
 .sv-panel {
   position: relative;
   margin-inline: clamp(10px, 2.5vw, 36px);
   padding: clamp(18px, 3vw, 44px);
-  background: var(
-    --sv-panel
-  ); /* opaque, so it still covers the headline as it rises */
+  background: var(--sv-panel);
   border: 1px solid var(--sv-line);
   border-radius: clamp(26px, 3.4vw, 44px);
-  /* a faint lime glow along the top edge shows where the panel starts */
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.07),
     0 -26px 80px -30px rgba(232, 255, 71, 0.1);
 }
+
 .sv-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -134,6 +138,7 @@
     border-color 0.35s ease,
     box-shadow 0.45s ease;
 }
+
 .sv-card:hover {
   transform: translateY(-6px);
   border-color: rgba(232, 255, 71, 0.32);
@@ -142,15 +147,18 @@
     0 26px 50px -24px rgba(232, 255, 71, 0.18);
 }
 
-/* waiting to scroll into view */
+/* ---------- card reveal animation ---------- */
+
 .sv-card:not(.is-in) {
   opacity: 0;
   transform: translateY(60px) scale(0.96);
 }
+
 .sv-card.is-in {
   animation: svCardIn 0.9s var(--sv-ease) backwards;
   animation-delay: calc((var(--c, 0) % 3) * 110ms);
 }
+
 @keyframes svCardIn {
   from {
     opacity: 0;
@@ -161,6 +169,8 @@
     transform: none;
   }
 }
+
+/* ---------- card artwork ---------- */
 
 .sv-art {
   position: relative;
@@ -173,6 +183,7 @@
 .sv-text {
   padding: 20px 10px 0;
 }
+
 .sv-text h3 {
   margin: 0 0 8px;
   font-family: var(--font-display, inherit);
@@ -181,12 +192,15 @@
   letter-spacing: -0.03em;
   color: var(--sv-text);
 }
+
 .sv-text p {
   margin: 0;
   font-size: 0.86rem;
   line-height: 1.7;
   color: var(--sv-muted);
 }
+
+/* ---------- service card footer ---------- */
 
 .sv-foot {
   display: flex;
@@ -195,6 +209,7 @@
   margin-top: auto;
   padding: 18px 10px 0;
 }
+
 .sv-tag {
   margin-right: auto;
   padding: 0.3rem 0.7rem;
@@ -205,60 +220,91 @@
   background: rgba(255, 255, 255, 0.07);
   border-radius: 999px;
 }
+
 .sv-num {
   font-family: var(--font-mono, ui-monospace, monospace);
   font-size: 0.7rem;
   color: #6f6c62;
 }
-.sv-arrow {
-  display: grid;
-  place-items: center;
-  width: 34px;
-  height: 34px;
-  border-radius: 50%;
-  background: var(--sv-lime);
-  color: var(--sv-ink);
-  font-size: 1rem;
-  transition: transform 0.35s var(--sv-spring);
-}
-.sv-card:hover .sv-arrow {
-  transform: rotate(45deg) scale(1.08);
-}
 
-/* the call-to-action card is the one bright lime card, so the white stays in small doses */
+/* ---------- call-to-action card ---------- */
+
 .sv-card.is-cta {
   background: var(--sv-lime);
   border-color: transparent;
   box-shadow: 0 24px 60px -28px rgba(232, 255, 71, 0.45);
+  cursor: pointer;
+  position: relative;
+  text-decoration: none;
+  color: var(--sv-ink);
 }
+
 .sv-card.is-cta:hover {
+  transform: translateY(-7px);
   border-color: transparent;
   box-shadow: 0 30px 70px -26px rgba(232, 255, 71, 0.6);
 }
+
 .sv-card.is-cta .sv-art {
-  background: linear-gradient(
-    180deg,
-    #1b1b1b,
-    #121212
-  ); /* a dark prompt box inside the lime card */
+  background: linear-gradient(180deg, #1b1b1b, #121212);
   box-shadow: none;
 }
+
 .sv-card.is-cta h3 {
-  color: #111111;
+  color: var(--sv-ink);
 }
+
 .sv-card.is-cta p {
   color: rgba(17, 17, 17, 0.7);
 }
 
-/* =====================================================================
-   The mini-scenes. Each is 4:3 and sized in cqw (1% of the scene's width),
-   so it scales as one piece. Everything is paused until its card is on
-   screen (.is-live), then loops.
-   ===================================================================== */
+/* CTA link cue */
+
+.sv-cta-action {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.7rem;
+  width: fit-content;
+  margin: auto 10px 0;
+  padding-top: 1.4rem;
+  padding-bottom: 0.35rem;
+  border-bottom: 1px solid rgba(17, 17, 17, 0.55);
+  color: var(--sv-ink);
+  font-family: var(--font-mono, ui-monospace, monospace);
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  transition: border-color 0.3s ease;
+}
+
+.sv-cta-arrow {
+  display: inline-block;
+  color: var(--sv-ink);
+  font-size: 1rem;
+  transition: transform 0.3s var(--sv-spring);
+}
+
+.sv-card.is-cta:hover .sv-cta-action {
+  color: var(--sv-ink);
+  border-bottom-color: var(--sv-ink);
+}
+
+.sv-card.is-cta:hover .sv-cta-arrow {
+  transform: translate(4px, -4px);
+}
+
+.sv-card.is-cta:focus-visible {
+  outline: 3px solid #fff;
+  outline-offset: 5px;
+}
+
+/* ---------- mini-scene animations ---------- */
+
 .sv-art {
   container-type: inline-size;
   aspect-ratio: 4 / 3;
 }
+
 .art {
   position: absolute;
   inset: 0;
@@ -269,23 +315,26 @@
 .sv-card .art *::after {
   animation-play-state: paused;
 }
+
 .sv-card.is-live .art *,
 .sv-card.is-live .art *::before,
 .sv-card.is-live .art *::after {
   animation-play-state: running;
 }
 
-/* shared moves: things build in one after another, hold, then clear and repeat.
-   --d is each item's start delay in seconds. */
+/* shared animation moves */
+
 .a-build {
   animation: svBuild 7s var(--sv-ease) infinite backwards;
   animation-delay: calc(var(--d, 0) * 1s);
 }
+
 .a-grow {
   transform-origin: left center;
   animation: svGrow 7s var(--sv-ease) infinite backwards;
   animation-delay: calc(var(--d, 0) * 1s);
 }
+
 @keyframes svBuild {
   0% {
     opacity: 0;
@@ -302,6 +351,7 @@
     transform: translateY(-0.8cqw) scale(0.98);
   }
 }
+
 @keyframes svGrow {
   0% {
     opacity: 0;
@@ -320,6 +370,7 @@
 }
 
 /* ---------- Web Development ---------- */
+
 .art-web .w-bar {
   position: absolute;
   left: 6cqw;
@@ -333,17 +384,20 @@
   border-radius: 2cqw 2cqw 0 0;
   background: #e9e6dc;
 }
+
 .w-bar i {
   width: 1.6cqw;
   height: 1.6cqw;
   border-radius: 50%;
   background: #c9c5ba;
 }
+
 .w-url {
   margin-left: 2cqw;
   font: 600 1.7cqw var(--font-mono, ui-monospace, monospace);
   color: #8a877c;
 }
+
 .w-page {
   position: absolute;
   left: 6cqw;
@@ -355,6 +409,7 @@
   background: #fff;
   box-shadow: 0 1cqw 3cqw rgba(0, 0, 0, 0.08);
 }
+
 .w-nav {
   display: block;
   width: 40%;
@@ -363,6 +418,7 @@
   border-radius: 1cqw;
   background: #e3e0d8;
 }
+
 .w-h {
   display: block;
   height: 3.4cqw;
@@ -370,12 +426,15 @@
   border-radius: 1cqw;
   background: #111;
 }
+
 .w-h1 {
   width: 58%;
 }
+
 .w-h2 {
   width: 40%;
 }
+
 .w-p {
   display: block;
   width: 52%;
@@ -384,6 +443,7 @@
   border-radius: 1cqw;
   background: #d9d6cc;
 }
+
 .w-btn {
   display: inline-block;
   padding: 1.3cqw 3cqw;
@@ -393,6 +453,7 @@
   color: #111;
   box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.15);
 }
+
 .w-img {
   position: absolute;
   right: 3cqw;
@@ -402,6 +463,7 @@
   border-radius: 2cqw;
   background: linear-gradient(150deg, #111, #3a3a3a 60%, var(--sv-lime));
 }
+
 .w-live {
   position: absolute;
   right: 8cqw;
@@ -415,12 +477,14 @@
   font: 700 1.6cqw var(--font-display, system-ui, sans-serif);
   color: #fff;
 }
+
 .w-live i {
   width: 1.4cqw;
   height: 1.4cqw;
   border-radius: 50%;
   background: #1fb76a;
 }
+
 .w-cursor {
   position: absolute;
   left: 0;
@@ -429,6 +493,7 @@
   opacity: 0;
   animation: svWebCursor 7s var(--sv-ease) infinite;
 }
+
 @keyframes svWebCursor {
   0%,
   52% {
@@ -463,6 +528,7 @@
 }
 
 /* ---------- UI/UX Design ---------- */
+
 .art-design .d-shape {
   position: absolute;
   box-sizing: border-box;
@@ -472,6 +538,7 @@
   animation: svPaint 7s var(--sv-ease) infinite;
   animation-delay: calc(var(--d, 0) * 1s);
 }
+
 @keyframes svPaint {
   0%,
   6% {
@@ -489,6 +556,7 @@
     border-color: #bdb8aa;
   }
 }
+
 .d-img {
   left: 8cqw;
   top: 8cqw;
@@ -496,24 +564,28 @@
   height: 40cqw;
   border-radius: 2.4cqw;
 }
+
 .d-t1 {
   left: 56cqw;
   top: 10cqw;
   width: 34cqw;
   height: 5cqw;
 }
+
 .d-t2 {
   left: 56cqw;
   top: 19cqw;
   width: 26cqw;
   height: 3cqw;
 }
+
 .d-t3 {
   left: 56cqw;
   top: 25cqw;
   width: 30cqw;
   height: 3cqw;
 }
+
 .d-btn {
   left: 56cqw;
   top: 33cqw;
@@ -521,6 +593,7 @@
   height: 8cqw;
   border-radius: 99px;
 }
+
 .d-dot {
   position: absolute;
   top: 55cqw;
@@ -531,20 +604,24 @@
     0 0 0 0.4cqw #fff,
     0 0 0 0.6cqw rgba(0, 0, 0, 0.12);
 }
+
 .d-dot1 {
   left: 8cqw;
   background: #111;
 }
+
 .d-dot2 {
   left: 17cqw;
   background: var(--sv-lime);
 }
+
 .d-dot3 {
   left: 26cqw;
   background: #ff5ea8;
 }
 
-/* the selection box + cursor hop from shape to shape */
+/* selection box and cursor */
+
 .d-sel {
   position: absolute;
   box-sizing: border-box;
@@ -552,6 +629,7 @@
   border-radius: 1.4cqw;
   animation: svSel 7s var(--sv-ease) infinite;
 }
+
 .d-sel b {
   position: absolute;
   left: -0.5cqw;
@@ -562,6 +640,7 @@
   font: 700 1.6cqw/1.2 var(--font-display, system-ui, sans-serif);
   color: #fff;
 }
+
 @keyframes svSel {
   0%,
   12% {
@@ -604,6 +683,7 @@
     opacity: 0;
   }
 }
+
 .d-cursor {
   position: absolute;
   left: 0;
@@ -611,6 +691,7 @@
   width: 4.4cqw;
   animation: svDesignCursor 7s var(--sv-ease) infinite;
 }
+
 @keyframes svDesignCursor {
   0%,
   12% {
@@ -640,6 +721,7 @@
 }
 
 /* ---------- Backend Systems ---------- */
+
 .b-rack {
   position: absolute;
   left: 9cqw;
@@ -650,6 +732,7 @@
   background: #111;
   box-shadow: 0 1.4cqw 3cqw -1cqw rgba(0, 0, 0, 0.45);
 }
+
 .b-led {
   position: absolute;
   left: 3cqw;
@@ -661,10 +744,12 @@
   animation: svBlink 1.8s ease-in-out infinite;
   animation-delay: calc(var(--d, 0) * 1s);
 }
+
 .b-led2 {
   left: 7cqw;
   background: #fff;
 }
+
 @keyframes svBlink {
   0%,
   100% {
@@ -674,6 +759,7 @@
     opacity: 1;
   }
 }
+
 .b-lines {
   position: absolute;
   right: 3cqw;
@@ -686,6 +772,7 @@
     0 2.6cqw 0 #3a3a3a,
     6cqw 5.2cqw 0 -0.2cqw transparent;
 }
+
 .b-ring {
   position: absolute;
   inset: 0;
@@ -695,6 +782,7 @@
   animation: svRing 4.4s ease-out infinite;
   animation-delay: calc(var(--d, 0) * 1s);
 }
+
 @keyframes svRing {
   0% {
     opacity: 0.9;
@@ -706,7 +794,7 @@
     transform: scale(1.12);
   }
 }
-/* the request running down the side, touching each rack */
+
 .b-packet {
   position: absolute;
   left: 4.4cqw;
@@ -720,6 +808,7 @@
     0 0 3cqw 1cqw rgba(232, 255, 71, 0.8);
   animation: svPacket 4.4s ease-in-out infinite;
 }
+
 @keyframes svPacket {
   0% {
     transform: translateY(0);
@@ -738,6 +827,7 @@
     opacity: 0;
   }
 }
+
 .b-pill {
   position: absolute;
   left: 64cqw;
@@ -751,25 +841,30 @@
   color: #111;
   white-space: nowrap;
 }
+
 .b-pill1 {
   top: 14cqw;
 }
+
 .b-pill2 {
   top: 31cqw;
   left: 60cqw;
 }
+
 .b-pill3 {
   top: 48cqw;
   left: 62cqw;
 }
 
 /* ---------- API Development ---------- */
+
 .art-api svg {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
 }
+
 .p-pill {
   position: absolute;
   padding: 1cqw 2.2cqw;
@@ -782,20 +877,24 @@
   color: #111;
   white-space: nowrap;
 }
+
 .p-pill1 {
   left: 8cqw;
   top: 8cqw;
 }
+
 .p-pill2 {
   right: 8cqw;
   top: 14cqw;
 }
+
 .p-pill3 {
   left: 40cqw;
   bottom: 8cqw;
 }
 
-/* ---------- Performance ---------- */
+/* ---------- Performance Optimization ---------- */
+
 .s-bars {
   position: absolute;
   left: 8cqw;
@@ -806,6 +905,7 @@
   align-items: flex-end;
   gap: 1.6cqw;
 }
+
 .s-bar {
   flex: 1;
   height: var(--h0);
@@ -814,10 +914,11 @@
   animation: svBar 7s var(--sv-ease) infinite;
   animation-delay: calc(var(--d, 0) * 1s);
 }
+
 .s-bar.is-star {
   animation-name: svBarStar;
 }
-/* the slow bars shrink and darken: the page got faster */
+
 @keyframes svBar {
   0%,
   10% {
@@ -834,6 +935,7 @@
     background: #d9d6cc;
   }
 }
+
 @keyframes svBarStar {
   0%,
   10% {
@@ -851,6 +953,7 @@
     background: #d9d6cc;
   }
 }
+
 .s-pill {
   position: absolute;
   left: 50%;
@@ -863,6 +966,7 @@
   color: var(--sv-lime);
   white-space: nowrap;
 }
+
 .s-axis {
   position: absolute;
   left: 8cqw;
@@ -875,12 +979,14 @@
   color: #aaa69b;
 }
 
-/* ---------- the call-to-action prompt box ---------- */
+/* ---------- CTA prompt artwork ---------- */
+
 .art-prompt {
   padding: 6cqw;
   display: flex;
   flex-direction: column;
 }
+
 .pr-head {
   display: flex;
   align-items: center;
@@ -888,6 +994,7 @@
   font: 700 2.4cqw var(--font-display, system-ui, sans-serif);
   color: var(--sv-lime);
 }
+
 .pr-ic {
   display: grid;
   place-items: center;
@@ -897,11 +1004,13 @@
   background: rgba(232, 255, 71, 0.14);
   font-size: 2.6cqw;
 }
+
 .pr-q {
   margin: 3cqw 0 2cqw;
   font: 600 3.2cqw var(--font-display, system-ui, sans-serif);
   color: #fff;
 }
+
 .pr-box {
   flex: 1;
   padding: 3cqw;
@@ -912,6 +1021,7 @@
   line-height: 1.5;
   color: #d8d5ca;
 }
+
 .pr-caret {
   display: inline-block;
   width: 0.5cqw;
@@ -921,11 +1031,13 @@
   background: var(--sv-lime);
   animation: svCaret 1s steps(1) infinite;
 }
+
 @keyframes svCaret {
   50% {
     opacity: 0;
   }
 }
+
 .pr-btn {
   align-self: flex-start;
   margin-top: 3cqw;
@@ -941,15 +1053,18 @@
   box-shadow: 0 1.4cqw 4cqw -1cqw rgba(232, 255, 71, 0.5);
   transition: transform 0.3s var(--sv-spring);
 }
+
 .pr-btn:hover {
   transform: translateY(-0.6cqw) scale(1.03);
 }
+
 .pr-btn:focus-visible {
   outline: 2px solid #fff;
   outline-offset: 3px;
 }
 
 /* ---------- tablet ---------- */
+
 @media (max-width: 1000px) {
   .sv-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -957,68 +1072,89 @@
 }
 
 /* ---------- phones ---------- */
+
 @media (max-width: 768px) {
   .sv {
     --sv-overlap: 16vh;
   }
+
   .sv-intro {
     height: calc(72vh + 40vh);
     height: calc(72dvh + 40vh);
   }
+
   .sv-stage {
     height: 72vh;
     height: 72dvh;
     padding-top: clamp(84px, 13dvh, 116px);
   }
+
   .sv-title {
     font-size: clamp(2.1rem, 11vw, 3.2rem);
   }
+
   .sv-desc {
     font-size: 0.86rem;
   }
+
   .sv-grid {
     grid-template-columns: 1fr;
   }
+
   .sv-card {
     border-radius: 20px;
   }
 }
 
-/* ---------- reduced motion: everything visible, nothing moves ---------- */
+/* ---------- reduced motion ---------- */
+
 @media (prefers-reduced-motion: reduce) {
   .sv-intro {
     height: auto;
   }
+
   .sv-stage {
     position: static;
     height: auto;
     padding-block: 110px 40px;
   }
+
   .sv-body {
     margin-top: 0;
   }
+
   .sv-label,
   .sv-word,
   .sv-desc {
     opacity: 1;
   }
+
   .sv-card:not(.is-in) {
     opacity: 1;
     transform: none;
   }
+
   .sv-card.is-in {
     animation: none;
   }
+
   .sv-card .art *,
   .sv-card .art *::before,
   .sv-card .art *::after {
     animation: none !important;
   }
+
   .w-cursor,
   .d-cursor,
   .d-sel,
   .b-packet,
   .b-ring {
     display: none;
+  }
+
+  .sv-card.is-cta,
+  .sv-cta-arrow,
+  .sv-cta-action {
+    transition: none;
   }
 }
