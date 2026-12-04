@@ -27,23 +27,44 @@ const getProject = async (req, res) => {
 
 // ── POST /api/projects  (protected) ─────────────────────
 const createProject = async (req, res) => {
-  const { title, subtitle, description, tags, liveUrl, githubUrl, year, faqs, featured, order, published } = req.body;
+  const {
+    title,
+    subtitle,
+    description,
+    tags,
+    liveUrl,
+    githubUrl,
+    year,
+    faqs,
+    featured,
+    order,
+    published,
+  } = req.body;
 
   let imageUrl = "";
   let imagePublicId = "";
 
   if (req.file) {
-    const result = await uploadToCloudinary(req.file.path, "portfolio/projects");
+    const result = await uploadToCloudinary(
+      req.file.path,
+      "portfolio/projects",
+    );
     imageUrl = result.url;
     imagePublicId = result.publicId;
   }
 
   const project = await Project.create({
-    title, subtitle, description,
+    title,
+    subtitle,
+    description,
     tags: typeof tags === "string" ? JSON.parse(tags) : tags || [],
-    liveUrl, githubUrl, year,
+    liveUrl,
+    githubUrl,
+    year,
     faqs: typeof faqs === "string" ? JSON.parse(faqs) : faqs || [],
-    featured, order, published,
+    featured,
+    order,
+    published,
     imageUrl,
     imagePublicId,
   });
@@ -64,19 +85,40 @@ const updateProject = async (req, res) => {
     if (project.imagePublicId) {
       await cloudinary.uploader.destroy(project.imagePublicId).catch(() => {});
     }
-    const result = await uploadToCloudinary(req.file.path, "portfolio/projects");
+    const result = await uploadToCloudinary(
+      req.file.path,
+      "portfolio/projects",
+    );
     project.imageUrl = result.url;
     project.imagePublicId = result.publicId;
   }
 
-  const fields = ["title", "subtitle", "description", "liveUrl", "githubUrl", "year", "featured", "order", "published"];
-  fields.forEach((f) => { if (req.body[f] !== undefined) project[f] = req.body[f]; });
+  const fields = [
+    "title",
+    "subtitle",
+    "description",
+    "liveUrl",
+    "githubUrl",
+    "year",
+    "featured",
+    "order",
+    "published",
+  ];
+  fields.forEach((f) => {
+    if (req.body[f] !== undefined) project[f] = req.body[f];
+  });
 
   if (req.body.tags !== undefined)
-    project.tags = typeof req.body.tags === "string" ? JSON.parse(req.body.tags) : req.body.tags;
+    project.tags =
+      typeof req.body.tags === "string"
+        ? JSON.parse(req.body.tags)
+        : req.body.tags;
 
   if (req.body.faqs !== undefined)
-    project.faqs = typeof req.body.faqs === "string" ? JSON.parse(req.body.faqs) : req.body.faqs;
+    project.faqs =
+      typeof req.body.faqs === "string"
+        ? JSON.parse(req.body.faqs)
+        : req.body.faqs;
 
   const updated = await project.save();
   res.json({ success: true, data: updated });
@@ -100,7 +142,10 @@ const deleteProject = async (req, res) => {
 
 const addFaq = async (req, res) => {
   const project = await Project.findById(req.params.id);
-  if (!project) { res.status(404); throw new Error("Project not found"); }
+  if (!project) {
+    res.status(404);
+    throw new Error("Project not found");
+  }
   const { question, answer, order } = req.body;
   project.faqs.push({ question, answer, order: order ?? project.faqs.length });
   await project.save();
@@ -109,9 +154,15 @@ const addFaq = async (req, res) => {
 
 const updateFaq = async (req, res) => {
   const project = await Project.findById(req.params.id);
-  if (!project) { res.status(404); throw new Error("Project not found"); }
+  if (!project) {
+    res.status(404);
+    throw new Error("Project not found");
+  }
   const faq = project.faqs.id(req.params.faqId);
-  if (!faq) { res.status(404); throw new Error("FAQ not found"); }
+  if (!faq) {
+    res.status(404);
+    throw new Error("FAQ not found");
+  }
   if (req.body.question !== undefined) faq.question = req.body.question;
   if (req.body.answer !== undefined) faq.answer = req.body.answer;
   if (req.body.order !== undefined) faq.order = req.body.order;
@@ -121,20 +172,36 @@ const updateFaq = async (req, res) => {
 
 const deleteFaq = async (req, res) => {
   const project = await Project.findById(req.params.id);
-  if (!project) { res.status(404); throw new Error("Project not found"); }
-  project.faqs = project.faqs.filter((f) => f._id.toString() !== req.params.faqId);
+  if (!project) {
+    res.status(404);
+    throw new Error("Project not found");
+  }
+  project.faqs = project.faqs.filter(
+    (f) => f._id.toString() !== req.params.faqId,
+  );
   await project.save();
   res.json({ success: true, data: project.faqs });
 };
 
 const reorderProjects = async (req, res) => {
   const { order } = req.body;
-  await Promise.all(order.map(({ id, order: o }) => Project.findByIdAndUpdate(id, { order: o })));
+  await Promise.all(
+    order.map(({ id, order: o }) =>
+      Project.findByIdAndUpdate(id, { order: o }),
+    ),
+  );
   res.json({ success: true, message: "Order updated" });
 };
 
 module.exports = {
-  getProjects, getAllProjects, getProject,
-  createProject, updateProject, deleteProject,
-  addFaq, updateFaq, deleteFaq, reorderProjects,
+  getProjects,
+  getAllProjects,
+  getProject,
+  createProject,
+  updateProject,
+  deleteProject,
+  addFaq,
+  updateFaq,
+  deleteFaq,
+  reorderProjects,
 };

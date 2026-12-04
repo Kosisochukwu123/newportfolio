@@ -53,7 +53,7 @@ const getData = async (endpoint) => {
   return result;
 };
 
-function HomeSections({ profile, projects, projectsLoading, testimonials }) {
+function HomeSections({ profile, projects, projectsLoading, testimonials, testimonialsLoading, }) {
   return (
     <>
       <Hero profile={profile} />
@@ -78,7 +78,7 @@ function HomeSections({ profile, projects, projectsLoading, testimonials }) {
 
       <LazySection>
         <Suspense fallback={null}>
-          <Testimonials testimonials={testimonials} />
+          <Testimonials testimonials={testimonials} loading={testimonialsLoading} />
         </Suspense>
       </LazySection>
 
@@ -148,7 +148,9 @@ export default function App() {
   const [projects, setProjects] = useState([]);
   const [projectsLoading, setProjectsLoading] = useState(true);
   const [skills, setSkills] = useState([]);
+
   const [testimonials, setTestimonials] = useState([]);
+  const [testimonialsLoading, setTestimonialsLoading] = useState(true);
 
   const handleLoaderComplete = () => {
     sessionStorage.setItem("loaderShown", "true");
@@ -203,7 +205,7 @@ export default function App() {
     loadData("profile", "profile", setProfile);
     loadData("projects", "projects", setProjects, setProjectsLoading);
     loadData("skills", "skills", setSkills);
-    loadData("testimonials", "testimonials", setTestimonials);
+    loadData("testimonials", "testimonials", setTestimonials, setTestimonialsLoading);
 
     return () => {
       cancelled = true;
@@ -237,7 +239,7 @@ export default function App() {
                 projectsLoading={projectsLoading}
                 skills={skills}
                 testimonials={testimonials}
-                
+                testimonialsLoading={testimonialsLoading}
               />
             }
           />

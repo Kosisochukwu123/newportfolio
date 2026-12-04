@@ -94,14 +94,58 @@ function TestimonialCard({ t, i }) {
 }
 
 // theme: "light" (default, continues from the light transition) or "dark"
-export default function Testimonials({ testimonials = [], theme = "light" }) {
+export default function Testimonials({
+  testimonials = [],
+  theme = "light",
+  loading = false,
+}) {
   const [page, setPage] = useState(0);
   // low threshold: the header must reveal even when only its top edge has come into view
   // (on a phone the old 35% could be missed during a fast scroll)
   const [headRef, headIn] = useInView(0.1);
   const isMobile = useMediaQuery("(max-width: 860px)");
 
-  if (testimonials.length === 0) return null;
+  if (loading) {
+  return (
+    <section
+      id="testimonials"
+      className={`testimonials-section tm-${theme} tm-loading`}
+      aria-label="Loading testimonials"
+      aria-busy="true"
+    >
+      <div className="container">
+        <div className="tm-stage">
+          <div className="tm-head">
+            <span className="tm-skeleton tm-skeleton-badge" />
+            <span className="tm-skeleton tm-skeleton-kicker" />
+            <span className="tm-skeleton tm-skeleton-title" />
+            <span className="tm-skeleton tm-skeleton-sub" />
+          </div>
+
+          <div className="tm-cards">
+            {Array.from({ length: 4 }, (_, i) => (
+              <div
+                className={`tm-card tm-skeleton-card pos-${i + 1}`}
+                key={i}
+                style={{ "--i": i }}
+              >
+                <div className="tm-photo">
+                  <span className="tm-skeleton tm-skeleton-photo" />
+                  <span className="tm-skeleton tm-skeleton-name" />
+                </div>
+
+                <div className="tm-skeleton tm-skeleton-quote" />
+                <div className="tm-skeleton tm-skeleton-role" />
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+if (testimonials.length === 0) return null;
 
   // Laptop: four cards around the headline, with dots to flip through more.
   // Mobile: every card in one list.
