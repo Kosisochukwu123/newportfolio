@@ -64,11 +64,11 @@ function HomeSections({
     <>
       <Hero profile={profile} />
 
-      <LazySection>
+      {/* <LazySection> */}
         <Suspense fallback={null}>
           <Services profile={profile} />
         </Suspense>
-      </LazySection>
+      {/* </LazySection> */}
 
       <LazySection>
         <Suspense fallback={null}>
