@@ -233,13 +233,13 @@ export default function Hero() {
           </div>
 
           <div className="hero-cta">
-            <a href="#cases" className="btn btn-primary">
+            <a href="#cases" className="btn btn-outline">
               View our work
             </a>
 
-            <a href="/contact" className="btn btn-outline">
+            {/* <a href="/contact" className="btn btn-outline">
               Start a project
-            </a>
+            </a> */}
           </div>
         </div>
       </div>
