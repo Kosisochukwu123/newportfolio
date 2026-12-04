@@ -410,3 +410,15 @@
     font-size: 0.84rem;
   }
 }
+
+
+/* Hero project CTA — only visible when navbar uses hamburger */
+.hero-project-cta {
+  display: none !important;
+}
+
+@media (max-width: 899px) {
+  .hero-project-cta {
+    display: inline-flex !important;
+  }
+}
