@@ -53,7 +53,13 @@ const getData = async (endpoint) => {
   return result;
 };
 
-function HomeSections({ profile, projects, projectsLoading, testimonials, testimonialsLoading, }) {
+function HomeSections({
+  profile,
+  projects,
+  projectsLoading,
+  testimonials,
+  testimonialsLoading,
+}) {
   return (
     <>
       <Hero profile={profile} />
@@ -76,11 +82,14 @@ function HomeSections({ profile, projects, projectsLoading, testimonials, testim
         </Suspense>
       </LazySection>
 
-      <LazySection>
+      {/* <LazySection> */}
         <Suspense fallback={null}>
-          <Testimonials testimonials={testimonials} loading={testimonialsLoading} />
+          <Testimonials
+            testimonials={testimonials}
+            loading={testimonialsLoading}
+          />
         </Suspense>
-      </LazySection>
+      {/* </LazySection> */}
 
       <LazySection>
         <Suspense fallback={null}>
@@ -205,7 +214,12 @@ export default function App() {
     loadData("profile", "profile", setProfile);
     loadData("projects", "projects", setProjects, setProjectsLoading);
     loadData("skills", "skills", setSkills);
-    loadData("testimonials", "testimonials", setTestimonials, setTestimonialsLoading);
+    loadData(
+      "testimonials",
+      "testimonials",
+      setTestimonials,
+      setTestimonialsLoading,
+    );
 
     return () => {
       cancelled = true;

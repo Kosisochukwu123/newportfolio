@@ -133,8 +133,8 @@
   animation: tmRise 0.7s var(--tm-ease) 0.15s both;
 }
 .tm-head.is-in .tm-letter {
-  animation: tmLetter 0.7s var(--tm-ease) both;
-  animation-delay: calc(0.25s + var(--l, 0) * 38ms);
+  animation: tmLetter 0.55s var(--tm-ease) both;
+  animation-delay: calc(0.08s + var(--l, 0) * 24ms);
 }
 .tm-head.is-in .tm-sub {
   animation: tmRise 0.8s var(--tm-ease) 0.85s both;
